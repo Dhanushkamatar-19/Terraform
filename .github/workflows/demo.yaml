@@ -9,12 +9,9 @@ jobs:
      steps:
        - name: install
          uses: actions/checkout@v4
-       - name: Install Terraform and AWS CLI
-         run: |
-           chmod +x terraform.sh
-           ./terraform.sh
+       - name: Setup Terraform
+         uses: hashicorp/setup-terraform@v3
        
-
        - name: configure aws
          uses: aws-actions/configure-aws-credentials@v4
          with:
